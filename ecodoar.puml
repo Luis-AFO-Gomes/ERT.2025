@@ -1,6 +1,12 @@
 @startuml Ecodoar
 left to right direction
 skinparam packageStyle rectangle
+skinparam linetype ortho 
+' linetype define o formato das linhas
+' pode ser ortho, polyline, curved, dashed, dotted, etc
+' ortho é o formato ortogonal, ou seja, as linhas são retas, formam ângulos retos e não se cruzam
+skinparam nodesep 100
+'nodesep define o espacamento entre os nós (actores e casos de uso neste caso)
 
 actor "doador" as Doador
 actor "beneficiario" as Beneficiario
@@ -19,8 +25,6 @@ rectangle "EcoDoar: Plataforma de Doação" {
   __
   <i>pontos de extensão</i>
   reservar bem"
-
-
 }
 
 Utilizador -- UC_Login
@@ -29,6 +33,7 @@ Doador -- UC_Doar
 Doador -- UC_NovoDoador
 Beneficiario -|> Utilizador
 Beneficiario -- UC_ReservarDoacao
+Beneficiario -- UC_ConsultarDoacoes
 Beneficiario -- UC_NovoBeneficiario
 CV -- UC_ValidarBeneficiario
 
