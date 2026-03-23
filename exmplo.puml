@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Comprador
+actor Repositor
+
+rectangle "Vending Machine" {
+  usecase UC_Consulta as "Consulta preço"
+  usecase UC_Seleciona as "Seleciona produto"
+
+  usecase UC_RetiraProduto as "Retira produto
+  --
+  pontos de extensão
+  Calcula troco"
+
+  usecase UC_InsereDinheiro as "Insere dinheiro
+  --
+  pontos de extensão
+  Cancela
+  Retira produto"
+
+  usecase UC_Cancela as "Cancela"
+  usecase UC_RetiraDinheiro as "Retira dinheiro"
+  usecase UC_CalculaTroco as "Calcula troco"
+  usecase UC_VerificaProduto as "Verifica disponibilidade
+  do produto"
+  usecase UC_InsereProduto as "Insere produto"
+}
+
+Comprador -- UC_Consulta
+Comprador -- UC_Seleciona
+Comprador -- UC_RetiraProduto
+Comprador -- UC_InsereDinheiro
+Comprador -- UC_Cancela
+Comprador -- UC_RetiraDinheiro
+
+Repositor -- UC_InsereProduto
+
+UC_Consulta ..> UC_Seleciona : <<include>>
+
+UC_RetiraProduto ..> UC_Seleciona : <<include>>
+UC_RetiraProduto ..> UC_VerificaProduto : <<include>>
+
+UC_Cancela ..> UC_InsereDinheiro : <<extend>> [Cancela]
+UC_RetiraProduto ..> UC_InsereDinheiro : <<extend>> [Retira produto]
+UC_CalculaTroco ..> UC_RetiraProduto : <<extend>> [Calcula troco]
+
+UC_Cancela ..> UC_RetiraDinheiro : <<include>>
+UC_CalculaTroco ..> UC_RetiraDinheiro : <<include>>
+
+UC_InsereProduto ..> UC_VerificaProduto : <<include>>
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml Ecodoar
+left to right direction
+skinparam packageStyle rectangle
+
+actor "doador" as Doador
+actor "beneficiario" as Beneficiario
+actor "escola" as Escola
+actor "cruz vermelha" as CV
+actor "utilizador" as Utilizador
+
+rectangle "EcoDoar: Plataforma de Doação" {
+  usecase "efectuar login" as UC_Login
+  usecase "doar bem" as UC_Doar
+  usecase "resevar doação" as UC_ReservarDoacao
+  usecase "registo doador" as UC_NovoDoador
+  usecase "registo beneficiário" as UC_NovoBeneficiario
+  usecase "validar beneficiário" as UC_ValidarBeneficiario
+  usecase UC_ConsultarDoacoes as "consultar doações
+  __
+  <i>pontos de extensão</i>
+  reservar bem"
+
+
+}
+
+Utilizador -- UC_Login
+Doador -|> Utilizador
+Doador -- UC_Doar
+Doador -- UC_NovoDoador
+Beneficiario -|> Utilizador
+Beneficiario -- UC_ReservarDoacao
+Beneficiario -- UC_NovoBeneficiario
+CV -- UC_ValidarBeneficiario
+
+UC_NovoBeneficiario ..> UC_ValidarBeneficiario : <<include>>
+UC_ReservarDoacao ..> UC_ConsultarDoacoes : <<extends>> [reservar]
+@enduml
