@@ -28,7 +28,7 @@ rectangle "EcoDoar: Plataforma de Doação" {
 }
 
 Utilizador -- UC_Login
-Doador -|> Utilizador
+Doador --|> Utilizador
 Doador -- UC_Doar
 Doador -- UC_NovoDoador
 Beneficiario -|> Utilizador
@@ -37,6 +37,7 @@ Beneficiario -- UC_ConsultarDoacoes
 Beneficiario -- UC_NovoBeneficiario
 CV -- UC_ValidarBeneficiario
 
-UC_NovoBeneficiario ..> UC_ValidarBeneficiario : <<include>>
-UC_ReservarDoacao ..> UC_ConsultarDoacoes : <<extends>> [reservar]
+UC_NovoBeneficiario ...> UC_ValidarBeneficiario : <<include>>
+UC_ReservarDoacao ...> UC_ConsultarDoacoes : <<extends>> [reservar]
 @enduml
+
